@@ -179,12 +179,12 @@ function openLetter(ch){
   ],
   N:[
    'Ruch 1: narysuj lewą pionową kreskę z góry na dół.',
-   'Ruch 2: połącz górę lewej strony z dołem prawej strony jedną ukośną kreską.',
+   'Ruch 2: połącz dół lewej strony z górą prawej strony jedną ukośną kreską.',
    'Ruch 3: narysuj prawą pionową kreskę z góry na dół.'
   ],
   Ń:[
    'Ruch 1: narysuj lewą pionową kreskę z góry na dół.',
-   'Ruch 2: poprowadź ukośną kreskę od góry po lewej do dołu po prawej.',
+   'Ruch 2: poprowadź ukośną kreskę od dołu po lewej do góry po prawej.',
    'Ruch 3: narysuj prawą pionową kreskę z góry na dół.',
    'Ruch 4: dodaj kreskę nad literą.'
   ],

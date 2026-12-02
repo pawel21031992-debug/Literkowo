@@ -1,10 +1,7 @@
-name: Kontrola budowania iOS
+name: Ręczna kontrola archiwalnej wersji iOS
 
 on:
-  push:
-    branches: [ main, feature/literkowo-pwa ]
-  pull_request:
-    branches: [ main ]
+  workflow_dispatch:
 
 concurrency:
   group: literkowo-ci-${{ github.ref }}

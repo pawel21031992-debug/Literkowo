@@ -1,23 +1,29 @@
-# Literkowo PWA
+# Literkowo Web / PWA
 
-Wersja przeglądarkowa aplikacji Literkowo, przygotowana jako osobny katalog `pwa/`. Projekt natywny SwiftUI pozostaje bez zmian.
+To jest aktywna wersja projektu Literkowo. Aplikacja działa w przeglądarce i może być instalowana jako PWA, bez tworzenia osobnego natywnego pakietu.
 
 ## Funkcje
-- 32 litery polskiego alfabetu i wzorce ruchów przeniesione z wersji SwiftUI.
-- Rysowanie palcem, porównanie śladu z wzorcem oraz sprawdzanie kolejności i kierunku ruchów.
-- Wskazówki pisania, sylaby, wyrazy i odczytywanie przez Web Speech API (jeśli iOS udostępnia polski głos).
-- Gwiazdki i postępy zapisane lokalnie w pamięci przeglądarki.
-- Manifest PWA i Service Worker do działania offline po pierwszym poprawnym załadowaniu.
-- Brak kont, reklam, analityki i zewnętrznych usług AI.
+- 32 litery polskiego alfabetu, wielkie i małe.
+- Rysowanie palcem lub myszą, prowadzenie po kolejnych ruchach i ocena śladu.
+- Wskazówki pisania, sylaby, wyrazy i odtwarzanie dźwięku.
+- Lokalny zapis postępów w przeglądarce.
+- Manifest PWA i Service Worker do pracy offline po pierwszym poprawnym załadowaniu.
+- Brak kont, reklam i zewnętrznych usług AI.
 
-## Uruchomienie na iPhonie
-PWA wymaga bezpiecznego adresu HTTPS (lub localhost w środowisku deweloperskim). Po wdrożeniu otwórz adres w Safari, wybierz Udostępnij, a następnie Dodaj do ekranu początkowego.
+## Uruchomienie
 
-## Prywatność i ograniczenia
-Aplikacja nie wymaga hasła ani logowania. Ograniczenie indeksowania przez `robots.txt` i meta robots nie jest kontrolą dostępu. Każda osoba posiadająca adres może otworzyć aplikację; nie wolno traktować niepublicznego linku jako zabezpieczenia poufnych danych. Postępy są przechowywane lokalnie w przeglądarce danego urządzenia i nie są synchronizowane. Wyczyszczenie danych Safari może usunąć zapisane postępy.
+Otwórz wdrożony adres HTTPS w przeglądarce. PWA można dodać do ekranu urządzenia z poziomu menu przeglądarki, jeśli dana przeglądarka obsługuje instalację PWA.
+
+## Architektura i przyszła wersja natywna
+
+Logika Web korzysta ze standardowych HTML, CSS, JavaScript oraz danych JSON. Dzięki temu w przyszłości można przygotować opakowanie Android (APK/AAB) lub ponownie połączyć logikę z natywnym iOS.
+
+Źródła Swift i projekt Xcode są zachowane w repozytorium i opisane w [ARCHIWUM-NATIVE-IOS.md](ARCHIWUM-NATIVE-IOS.md). Nie są obecnie rozwijane, kompilowane ani testowane. Nie usuwaj katalogów `Literkowo/` i `Literkowo.xcodeproj/`.
+
+## Dane i prywatność
+
+Postępy są zapisywane lokalnie w przeglądarce danego urządzenia i nie są synchronizowane. Wyczyszczenie danych przeglądarki może usunąć zapisane postępy. Aplikacja nie wymaga logowania.
 
 ## Publikacja
-Katalog `pwa/` można wdrożyć jako statyczną stronę HTTPS na hostingu obsługującym statyczne pliki. Ustaw katalog publikacji na `pwa`. Przed publikacją wybierz losowy, trudny do odgadnięcia adres lub nazwę projektu. Nie publikuj adresu w README publicznym ani w mediach społecznościowych. To ogranicza przypadkowe odkrycie, ale nie zapewnia prywatności ani autoryzacji.
 
-## Testy
-Sprawdź na iPhonie: otwieranie wszystkich 32 liter, rysowanie każdego ruchu osobno, akceptację poprawnego śladu, odrzucanie błędnej kolejności/kierunku, odtwarzanie mowy, zapis postępów, reset oraz działanie offline po pierwszym załadowaniu. Dostępność głosu polskiego zależy od konfiguracji iOS/Safari.
+Katalog `pwa/` jest katalogiem publikacji dla statycznego hostingu HTTPS. Konfigurację GitHub Pages opisuje workflow w `.github/workflows/deploy-pages.yml`.
