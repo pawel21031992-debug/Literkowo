@@ -88,3 +88,6 @@ body{
 .actions{flex-wrap:wrap}
 .actions>.secondary{flex:1 1 120px}
 .actions>.primary{flex:1 1 150px}
+
+/* iOS: utrzymuj gest pisania w obrębie pola i wyłącz overscroll strony podczas rysowania. */
+html,body{overscroll-behavior-x:none}#practice,.canvas-wrap,canvas#drawing{touch-action:none!important;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
