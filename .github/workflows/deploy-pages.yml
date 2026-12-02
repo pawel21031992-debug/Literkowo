@@ -28,14 +28,24 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+      - name: Prepare Python for Web validation and Polish speech generation
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check JavaScript syntax
+        run: node --check pwa/app.js
+      - name: Run Web writing-score tests
+        run: node --test scripts/scoring.test.js
+      - name: Validate all letter paths and generated points
+        run: python scripts/validate_literkowo.py
+      - name: Validate PWA manifest and required files
+        run: |
+          node -e 'const fs=require("fs"); const m=JSON.parse(fs.readFileSync("pwa/manifest.webmanifest","utf8")); if(!m.name || !m.start_url || !m.display) process.exit(1); console.log("Manifest PWA OK")'
+          test -s pwa/index.html && test -s pwa/styles.css && test -s pwa/app.js && test -s pwa/sw.js && test -s pwa/manifest.webmanifest && test -s pwa/icon.svg
       - name: Configure Pages
         uses: actions/configure-pages@v6
         with:
           enablement: true
-      - name: Set up Python for Polish speech generation
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
       - name: Restore Polish voice and audio cache
         id: audio-cache
         uses: actions/cache@v6
