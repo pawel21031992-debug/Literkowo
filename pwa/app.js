@@ -400,6 +400,9 @@ canvas.addEventListener('pointermove',e=>{if(activePointer!==e.pointerId||!state
 function finishStroke(e){if(e&&activePointer!==e.pointerId)return;activePointer=null;if(state.current.length){state.strokes.push(state.current);state.current=[];state.dotProgress=0;$('#undo').disabled=false;draw();evaluate()}}
 function cancelStroke(e){if(e&&activePointer!==e.pointerId)return;activePointer=null;state.current=[];state.dotProgress=0;draw();$('#feedback').textContent='Ruch przerwany. Spróbuj ponownie.'}
 canvas.addEventListener('pointerup',finishStroke);canvas.addEventListener('pointercancel',cancelStroke);
+// iOS Safari/PWA: zablokuj przewijanie i gesty strony podczas aktywnego rysowania.
+canvas.addEventListener('touchmove',event=>{if(activePointer!==null)event.preventDefault()},{passive:false});
+canvas.addEventListener('touchend',event=>{if(activePointer!==null)event.preventDefault()},{passive:false});
 function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function resample(points,count=32){if(points.length<2)return points;const lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+dist(points[i-1],points[i]));const total=lengths.at(-1);if(!total)return Array(count).fill(points[0]);const out=[];let seg=1;for(let i=0;i<count;i++){const target=total*i/(count-1);while(seg<lengths.length-1&&lengths[seg]<target)seg++;const span=Math.max(lengths[seg]-lengths[seg-1],.000001),t=Math.min(1,Math.max(0,(target-lengths[seg-1])/span));out.push({x:points[seg-1].x+(points[seg].x-points[seg-1].x)*t,y:points[seg-1].y+(points[seg].y-points[seg-1].y)*t})}return out}
 function pointToSegmentDistance(p,a,b){
